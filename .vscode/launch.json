@@ -1,0 +1,84 @@
+{
+  "version": "0.2.0",
+  "inputs": [
+    {
+      "id": "backendPortRun",
+      "type": "promptString",
+      "default": "8000",
+      "description": "运行套后端端口（FastAPI）"
+    },
+    {
+      "id": "frontendPortRun",
+      "type": "promptString",
+      "default": "5173",
+      "description": "运行套前端端口（Vite）"
+    },
+    {
+      "id": "backendPortDebug",
+      "type": "promptString",
+      "default": "8001",
+      "description": "调试套后端端口（FastAPI）"
+    },
+    {
+      "id": "frontendPortDebug",
+      "type": "promptString",
+      "default": "5174",
+      "description": "调试套前端端口（Vite）"
+    }
+  ],
+  "configurations": [
+    {
+      "name": "FastAPI (run)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "uv run fastapi dev --host 0.0.0.0 --port ${input:backendPortRun}",
+      "cwd": "${workspaceFolder}/backend",
+      "preLaunchTask": "backend: prestart"
+    },
+    {
+      "name": "FastAPI (debug)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "fastapi",
+      "args": [
+        "dev",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "${input:backendPortDebug}"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "subProcess": true,
+      "preLaunchTask": "backend: prestart"
+    },
+    {
+      "name": "Vite (run)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "bun run dev --host 0.0.0.0 --port ${input:frontendPortRun}",
+      "cwd": "${workspaceFolder}/frontend",
+      "env": { "BACKEND_PORT": "${input:backendPortRun}" }
+    },
+    {
+      "name": "Vite (debug)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "bun run dev --host 0.0.0.0 --port ${input:frontendPortDebug}",
+      "cwd": "${workspaceFolder}/frontend",
+      "env": { "BACKEND_PORT": "${input:backendPortDebug}" }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack: Run",
+      "configurations": ["FastAPI (run)", "Vite (run)"],
+      "stopAll": true
+    },
+    {
+      "name": "Full Stack: Debug",
+      "configurations": ["FastAPI (debug)", "Vite (debug)"],
+      "stopAll": true
+    }
+  ]
+}

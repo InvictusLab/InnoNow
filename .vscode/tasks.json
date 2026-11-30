@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "db+mailpit: compose up",
+      "type": "shell",
+      "command": "docker compose up -d --wait db mailpit",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: uv sync",
+      "type": "shell",
+      "command": "uv sync",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: prestart",
+      "type": "shell",
+      "command": "uv run bash scripts/prestart.sh",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "dependsOn": ["db+mailpit: compose up"],
+      "problemMatcher": []
+    },
+    {
+      "label": "frontend: bun install",
+      "type": "shell",
+      "command": "bun install",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

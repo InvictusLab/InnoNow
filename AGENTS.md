@@ -53,11 +53,11 @@ These commit rules take precedence over skill and plugin conventions.
 | Engineering | `docs` (documentation), `deps` (dependencies and lockfiles), `ci` (CI workflows), `tooling` (build scripts, code generation, local checks), `agents` (AI instructions and skills) |
 | Cross-domain | `innonow` (inseparable changes across registered domains only) |
 
-Keep commits focused and split independent changes. If any domain is unregistered, including one introduced by a new directory or module, stop and ask the user to register it here before committing. Keep the type and scope lists in `scripts/check_commit_message.py` in sync with this section. If the scope is ambiguous, ask the user.
+Keep commits focused and split independent changes. Changes to `docs/superpowers/` and `development.md` that accompany an implementation change join that change's commit under its scope; split them into a separate `docs` commit only when the documentation itself is the change. If any domain is unregistered, including one introduced by a new directory or module, stop and ask the user to register it here before committing. Keep the type and scope lists in `scripts/check_commit_message.py` in sync with this section. If the scope is ambiguous, ask the user.
 
 **Committing**
 
-- Once authorized, check the message and use `git commit -m "fix(auth): reject expired password reset tokens"` with your own subject, type, and scope. The prek `commit-msg` hook reads the message file as written. Never use `--signoff`, `--trailer`, or `--no-verify`. If the hook rejects the message, correct it and retry.
+- When the user asks for a commit, first list every proposed commit with its full message and included files. Run `git commit -m "fix(auth): reject expired password reset tokens"` with your own subject, type, and scope only after the user confirms the list; re-confirm any message you change afterward. The prek `commit-msg` hook reads the message file as written. Never use `--signoff`, `--trailer`, or `--no-verify`. If the hook rejects the message, correct it and retry.
 - Skip identity prechecks. Only if Git reports missing identity, ask the user to set `git config user.name` and `git config user.email` locally (without `--global`) before retrying.
 - Verify the stored message with `git log -1 --format=format:%B | python3 scripts/check_commit_message.py -`. Report violations immediately. Get explicit authorization before amending or rewriting history.
 

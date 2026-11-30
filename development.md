@@ -38,9 +38,9 @@ Backend API: <http://localhost:8000>
 
 Automatic interactive API documentation with Swagger UI: <http://localhost:8000/docs>
 
-Mailpit: <http://localhost:8025>
+Mailpit: <http://localhost:8035>
 
-The frontend development server uses the backend at `http://localhost:8000`, as configured in `frontend/.env`.
+The frontend development server proxies `/api` requests to the backend, as configured in `frontend/vite.config.ts`: `http://localhost:8000` by default, or the `BACKEND_PORT` environment variable when set (for example `BACKEND_PORT=8001 bun run dev --port 5174`). The VSCode launch configurations in `.vscode/launch.json` prompt for the frontend and backend ports and inject `BACKEND_PORT` for you.
 
 ### Frontend Served by FastAPI
 
@@ -71,7 +71,7 @@ Adminer, database web administration: <http://localhost:8080>
 
 Traefik UI, to see how the routes are being handled by the proxy: <http://localhost:8090>
 
-Mailpit: <http://localhost:8025>
+Mailpit: <http://localhost:8035>
 
 Stop a locally running FastAPI server before starting the Compose backend because both use port `8000`.
 
@@ -79,7 +79,7 @@ Stop a locally running FastAPI server before starting the Compose backend becaus
 
 ## Mailpit
 
-[Mailpit](https://mailpit.axllent.org) captures emails sent during local development instead of delivering them. The local backend connects to it at `localhost:1025`, and the Compose backend connects to the `mailpit` service. Captured emails are available at <http://localhost:8025>.
+[Mailpit](https://mailpit.axllent.org) captures emails sent during local development instead of delivering them. The local backend connects to it at `localhost:1035`, and the Compose backend connects to the `mailpit` service. Captured emails are available at <http://localhost:8035>. The published ports listen on all interfaces, so remote devices can use `http://<dev-machine-IP>:8035`.
 
 ## Docker Compose Files and Environment Variables
 

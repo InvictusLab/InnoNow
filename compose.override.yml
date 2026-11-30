@@ -71,8 +71,8 @@ services:
   mailpit:
     image: axllent/mailpit
     ports:
-      - "8025:8025"
-      - "1025:1025"
+      - "8035:8025"
+      - "${SMTP_PORT:-1025}:1025"
 
   playwright:
     build:

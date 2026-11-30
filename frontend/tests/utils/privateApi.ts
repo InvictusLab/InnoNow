@@ -4,7 +4,10 @@ import { PrivateService } from "../../src/client"
 import { client } from "../../src/client/client.gen"
 
 client.setConfig({
-  baseURL: `${process.env.VITE_API_URL}`,
+  baseURL:
+    process.env.VITE_API_URL ||
+    process.env.PLAYWRIGHT_BASE_URL ||
+    "http://localhost:5173",
 })
 
 export const createUser = async ({

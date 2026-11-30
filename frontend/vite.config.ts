@@ -23,4 +23,12 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    proxy: {
+      "/api": {
+        target: `http://localhost:${process.env.BACKEND_PORT || 8000}`,
+        changeOrigin: true,
+      },
+    },
+  },
 })

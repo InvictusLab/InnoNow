@@ -39,6 +39,9 @@ repos:
         language: system
         types: [text]
         files: ^frontend/
+        # The lint script runs inside frontend/ and already targets ./;
+        # root-relative filenames would resolve to frontend/frontend/...
+        pass_filenames: false
 
       - id: local-ruff-check
         name: ruff check

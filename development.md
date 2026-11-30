@@ -103,6 +103,32 @@ The tracked `.env` file contains local development defaults, passwords, and othe
 
 Do not store deployment secrets in `.env`. Configure them as described in the [FastAPI Cloud deployment guide](./deployment.md) or the [Docker Compose deployment guide](./deployment-docker-compose.md).
 
+## Sync the FastAPI Template
+
+From a clean local `develop` branch, run this command at the project root:
+
+```bash
+bash scripts/sync-template.sh
+```
+
+The script fetches the official template's `master` branch. On the first sync it starts from InnoNow's original template revision, `77e550a`. On later syncs it reads the most recent sync title on the first-parent history of `develop` and uses the SHA after `..` as the starting point. It checks the range against the fetched template history and stops if a recorded SHA is missing or ambiguous.
+
+The script applies the changes as one three-way update and pauses for review. If there are conflicts, resolve each listed path and stage the result with `git add -- <path>` or `git rm -- <path>` for a deletion.
+
+If a local ignored file occupies a path the template is updating, the script reports the path so you can move the file and retry.
+
+Review the staged changes with `git diff --cached` and run the relevant tests. Then use the commit command printed by the script. For example:
+
+```bash
+git commit -m "chore(innonow): sync full-stack-fastapi-template 77e550a..f8c6c14"
+```
+
+Keep the printed title when committing. That commit records the reviewed range for everyone who clones the project. If the staged diff is empty, use `--allow-empty` to record the decision, including when you keep all local values during conflict resolution. Running the script again after committing the same target reports that the template is up to date.
+
+Each sync adds one ordinary InnoNow commit to `git log --oneline develop`. Later updates preserve earlier conflict resolutions when upstream changes other code. A new upstream edit to the same lines can require a new decision.
+
+To discard a pending sync before committing, run `git reset --merge HEAD`. This resets the staged changes, so keep unrelated work out of the index until the sync is complete. The previous sync title still determines the starting point for a retry.
+
 ## Pre-commit Hooks and Code Linting
 
 The project uses [prek](https://prek.j178.dev/), a modern alternative to [pre-commit](https://pre-commit.com/), for code linting and formatting.

@@ -40,7 +40,15 @@ Automatic interactive API documentation with Swagger UI: <http://localhost:8000/
 
 Mailpit: <http://localhost:8035>
 
-The frontend development server proxies `/api` requests to the backend, as configured in `frontend/vite.config.ts`: `http://localhost:8000` by default, or the `BACKEND_PORT` environment variable when set (for example `BACKEND_PORT=8001 bun run dev --port 5174`). The VSCode launch configurations in `.vscode/launch.json` prompt for the frontend and backend ports and inject `BACKEND_PORT` for you.
+The Vite development server proxies `/api` requests to `http://localhost:8000` by default. To target a different backend port, set `BACKEND_PORT` when starting Vite (for example, `BACKEND_PORT=8001 bun run dev --port 5174`).
+
+### Running from VS Code
+
+Choose `Full Stack: Run (8000/5173)` or `Full Stack: Debug (8001/5174)` for the desired FastAPI/Vite port pair. Both support **Start Debugging** (F5) and **Run Without Debugging** (Ctrl+F5). If you change a FastAPI port in `.vscode/launch.json`, update `BACKEND_PORT` in the matching Vite configuration.
+
+Launching FastAPI on its own or in either full-stack configuration silently starts PostgreSQL and Mailpit, then runs backend initialization. Launching Vite on its own skips this preparation. Open the **Debug Console** to read service logs and use its session selector to switch between services.
+
+Manual tasks under **Tasks: Run Task** focus a shared terminal, stream output there and leave it open for reuse. If automatic preparation fails, choose `backend: prestart` to rerun both preparation steps and see their output for that run.
 
 ### Frontend Served by FastAPI
 

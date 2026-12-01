@@ -1,5 +1,11 @@
 {
   "version": "2.0.0",
+  "presentation": {
+    "reveal": "always",
+    "focus": true,
+    "panel": "shared",
+    "close": false
+  },
   "tasks": [
     {
       "label": "db+mailpit: compose up",
@@ -28,6 +34,26 @@
       "type": "shell",
       "command": "bun install",
       "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: prepare for launch",
+      "hide": true,
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "-c",
+        "exec >/dev/null 2>&1 && docker compose up -d --wait db mailpit && cd backend && uv run bash scripts/prestart.sh"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": {
+        "reveal": "never",
+        "focus": false,
+        "echo": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "close": true
+      },
       "problemMatcher": []
     }
   ]

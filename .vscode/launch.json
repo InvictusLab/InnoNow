@@ -1,83 +1,66 @@
 {
   "version": "0.2.0",
-  "inputs": [
-    {
-      "id": "backendPortRun",
-      "type": "promptString",
-      "default": "8000",
-      "description": "运行套后端端口（FastAPI）"
-    },
-    {
-      "id": "frontendPortRun",
-      "type": "promptString",
-      "default": "5173",
-      "description": "运行套前端端口（Vite）"
-    },
-    {
-      "id": "backendPortDebug",
-      "type": "promptString",
-      "default": "8001",
-      "description": "调试套后端端口（FastAPI）"
-    },
-    {
-      "id": "frontendPortDebug",
-      "type": "promptString",
-      "default": "5174",
-      "description": "调试套前端端口（Vite）"
-    }
-  ],
   "configurations": [
     {
-      "name": "FastAPI (run)",
-      "type": "node-terminal",
-      "request": "launch",
-      "command": "uv run fastapi dev --host 0.0.0.0 --port ${input:backendPortRun}",
-      "cwd": "${workspaceFolder}/backend",
-      "preLaunchTask": "backend: prestart"
-    },
-    {
-      "name": "FastAPI (debug)",
+      "name": "FastAPI (run, 8000)",
       "type": "debugpy",
       "request": "launch",
       "module": "fastapi",
-      "args": [
-        "dev",
-        "--host",
-        "0.0.0.0",
-        "--port",
-        "${input:backendPortDebug}"
-      ],
+      "args": ["dev", "--host", "0.0.0.0", "--port", "8000"],
       "cwd": "${workspaceFolder}/backend",
       "python": "${workspaceFolder}/.venv/bin/python",
       "subProcess": true,
-      "preLaunchTask": "backend: prestart"
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "preLaunchTask": "backend: prepare for launch"
     },
     {
-      "name": "Vite (run)",
-      "type": "node-terminal",
+      "name": "Vite (run, 5173)",
+      "type": "node",
       "request": "launch",
-      "command": "bun run dev --host 0.0.0.0 --port ${input:frontendPortRun}",
+      "program": "${workspaceFolder}/node_modules/vite/bin/vite.js",
+      "args": ["--host", "0.0.0.0", "--port", "5173"],
       "cwd": "${workspaceFolder}/frontend",
-      "env": { "BACKEND_PORT": "${input:backendPortRun}" }
+      "env": { "BACKEND_PORT": "8000" },
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "outputCapture": "std"
     },
     {
-      "name": "Vite (debug)",
-      "type": "node-terminal",
+      "name": "FastAPI (debug, 8001)",
+      "type": "debugpy",
       "request": "launch",
-      "command": "bun run dev --host 0.0.0.0 --port ${input:frontendPortDebug}",
+      "module": "fastapi",
+      "args": ["dev", "--host", "0.0.0.0", "--port", "8001"],
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "subProcess": true,
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "preLaunchTask": "backend: prepare for launch"
+    },
+    {
+      "name": "Vite (debug, 5174)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/vite/bin/vite.js",
+      "args": ["--host", "0.0.0.0", "--port", "5174"],
       "cwd": "${workspaceFolder}/frontend",
-      "env": { "BACKEND_PORT": "${input:backendPortDebug}" }
+      "env": { "BACKEND_PORT": "8001" },
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "outputCapture": "std"
     }
   ],
   "compounds": [
     {
-      "name": "Full Stack: Run",
-      "configurations": ["FastAPI (run)", "Vite (run)"],
+      "name": "Full Stack: Run (8000/5173)",
+      "configurations": ["FastAPI (run, 8000)", "Vite (run, 5173)"],
       "stopAll": true
     },
     {
-      "name": "Full Stack: Debug",
-      "configurations": ["FastAPI (debug)", "Vite (debug)"],
+      "name": "Full Stack: Debug (8001/5174)",
+      "configurations": ["FastAPI (debug, 8001)", "Vite (debug, 5174)"],
       "stopAll": true
     }
   ]

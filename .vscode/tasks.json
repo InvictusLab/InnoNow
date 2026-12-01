@@ -15,10 +15,10 @@
       "problemMatcher": []
     },
     {
-      "label": "backend: uv sync",
+      "label": "uv sync",
       "type": "shell",
       "command": "uv sync",
-      "options": { "cwd": "${workspaceFolder}/backend" },
+      "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
     {

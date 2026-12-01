@@ -36,7 +36,7 @@
 `tasks.json` 提供四个可手动运行的任务。
 
 - `db+mailpit: compose up`：根目录 `docker compose up -d --wait db mailpit`。
-- `backend: uv sync`：backend/ 下 `uv sync`。
+- `uv sync`：根目录 `uv sync`。workspace 根同步会安装 backend 依赖和根 dev 组（prek、zizmor）；在 backend/ 下同步是精确同步，会把根 dev 工具卸掉，Git 钩子随之失效（2026-12-01 实测，任务 cwd 因此定为根目录）。
 - `backend: prestart`：backend/ 下 `uv run bash scripts/prestart.sh`；`dependsOn` compose up 任务（单依赖无需 dependsOrder）。
 - `frontend: bun install`：根目录 `bun install`。
 
@@ -52,7 +52,7 @@
 - `Vite (debug, 5174)`：同上但端口 5174、`BACKEND_PORT: "8001"`。
 - 两个全栈组合均设置 `stopAll: true`。手动停止组合中的一个服务时，VS Code 会一并停止另一个服务。
 
-首次启动前，通过 `backend: uv sync` 和 `frontend: bun install` 安装依赖。再次启动 FastAPI 时会重新运行 Compose 和数据库初始化。
+首次启动前，通过 `uv sync` 和 `frontend: bun install` 安装依赖。再次启动 FastAPI 时会重新运行 Compose 和数据库初始化。
 
 前端改动（方案 A）：
 

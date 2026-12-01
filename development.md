@@ -10,10 +10,15 @@ Start PostgreSQL and Mailpit from the project root and wait for the database hea
 docker compose up -d --wait db mailpit
 ```
 
-Then, from the `backend` directory, install the dependencies and prepare the database:
+Then, from the project root, install the dependencies (syncing inside `backend/` would remove the root dev tools, prek and zizmor, that the Git hooks run):
 
 ```bash
 uv sync
+```
+
+From the `backend` directory, prepare the database:
+
+```bash
 uv run bash scripts/prestart.sh
 ```
 

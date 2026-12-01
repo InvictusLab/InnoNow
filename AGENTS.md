@@ -12,7 +12,7 @@
 
 - From the root, run `docker compose up -d --wait db mailpit` to start PostgreSQL and the local email catcher.
 
-- From `backend/`, run `uv sync`, then `uv run bash scripts/prestart.sh` to apply migrations and create the initial user. Start the API with `uv run fastapi dev` on port 8000.
+- From the root, run `uv sync` (syncing inside `backend/` removes the root dev tools the Git hooks need). From `backend/`, run `uv run bash scripts/prestart.sh` to apply migrations and create the initial user. Start the API with `uv run fastapi dev` on port 8000.
 
 - In another terminal at the root, run `bun install`, then `bun run dev` to start Vite on port 5173.
 

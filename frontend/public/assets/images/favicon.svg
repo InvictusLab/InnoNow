@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- keep in sync with src/components/Common/Logo.tsx (LogoSvg) -->
+  <circle cx="64" cy="64" r="60" fill="#7033ff"/>
+  <g fill="#FFFFFF">
+    <path d="M57 18L51 30H64L39 46L44 34H32Z"/>
+    <path d="M23 96L39 49H54L73 73L85 42L102 30L82 96H67L48 71L40 96Z"/>
+  </g>
+</svg>

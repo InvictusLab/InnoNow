@@ -10,13 +10,16 @@ test("logo renders with InnoNow name and follows theme", async ({ page }) => {
   await page.goto("/login")
   const logo = page.getByRole("img", { name: "InnoNow" })
   await expect(logo).toBeVisible()
+  await expect(page.locator("html")).toHaveClass(/light/)
   const lightColor = await logo.evaluate((el) => getComputedStyle(el).color)
   await page.evaluate(() => localStorage.setItem("vite-ui-theme", "dark"))
   await page.reload()
+  await expect(page.locator("html")).toHaveClass(/dark/)
   const darkColor = await logo.evaluate((el) => getComputedStyle(el).color)
   expect(darkColor).not.toBe(lightColor)
 })
 
+// shortcut: viewBox 620 leaves ~3% headroom over the widest common sans fallback; if this flakes on a wider CI font, add textLength/lengthAdjust in Logo.tsx rather than widening further
 test("login page shows fitted wordmark and InnoNow branding", async ({
   page,
 }) => {

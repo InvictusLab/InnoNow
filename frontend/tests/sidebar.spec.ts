@@ -12,6 +12,9 @@ test("header stays fixed and aligned with topbar across collapse", async ({
     header.boundingBox(),
     trigger.boundingBox(),
   ])
+  const marks = page.locator('svg[aria-label="InnoNow"]')
+  await expect(marks.first()).toBeVisible()
+  await expect(marks.nth(1)).toBeHidden()
   await trigger.click()
   await expect(page.locator('[data-slot="sidebar"]')).toHaveAttribute(
     "data-state",
@@ -21,6 +24,8 @@ test("header stays fixed and aligned with topbar across collapse", async ({
     header.boundingBox(),
     trigger.boundingBox(),
   ])
+  await expect(marks.first()).toBeHidden()
+  await expect(marks.nth(1)).toBeVisible()
   expect(collapsed?.height).toBe(expanded?.height)
   expect(collapsed?.y).toBe(expanded?.y)
   expect(

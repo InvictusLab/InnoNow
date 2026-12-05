@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="bun run dev --port 5174" type="js.build_tools.npm">
+    <package-json value="$PROJECT_DIR$/frontend/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="dev" />
+    </scripts>
+    <arguments value="--port 5174" />
+    <node-interpreter value="project" />
+    <envs>
+      <env name="BACKEND_PORT" value="8001" />
+    </envs>
+    <method v="2" />
+  </configuration>
+</component>

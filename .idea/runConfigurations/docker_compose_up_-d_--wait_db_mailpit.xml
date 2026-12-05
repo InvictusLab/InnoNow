@@ -1,0 +1,23 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="docker compose up -d --wait db mailpit" type="docker-deploy" factoryName="docker-compose.yml" server-name="Docker">
+    <deployment type="docker-compose.yml">
+      <settings>
+        <option name="sourceFilePath" value="compose.yml" />
+        <option name="secondarySourceFiles">
+          <list>
+            <option value="compose.override.yml" />
+          </list>
+        </option>
+        <option name="commandLineOptions" value="--wait" />
+        <option name="upDetach" value="true" />
+        <option name="services">
+          <list>
+            <option value="db" />
+            <option value="mailpit" />
+          </list>
+        </option>
+      </settings>
+    </deployment>
+    <method v="2" />
+  </configuration>
+</component>

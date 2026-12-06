@@ -1,11 +1,11 @@
-import { Link } from "@tanstack/react-router"
+import { Link, type LinkProps } from "@tanstack/react-router"
 
 import { cn } from "@/lib/utils"
 
 interface LogoProps {
   responsive?: boolean
   className?: string
-  asLink?: boolean
+  to?: LinkProps["to"]
 }
 
 function LogoSvg({
@@ -47,11 +47,7 @@ function LogoSvg({
   )
 }
 
-export function Logo({
-  responsive = false,
-  className,
-  asLink = true,
-}: LogoProps) {
+export function Logo({ responsive = false, className, to }: LogoProps) {
   const content = (
     <>
       <LogoSvg
@@ -73,9 +69,9 @@ export function Logo({
     </>
   )
 
-  if (!asLink) {
+  if (!to) {
     return content
   }
 
-  return <Link to="/">{content}</Link>
+  return <Link to={to}>{content}</Link>
 }

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import useAuth from "@/hooks/useAuth"
 import { pageTitle } from "@/lib/brand"
 
-export const Route = createFileRoute("/_layout/")({
+export const Route = createFileRoute("/admin/")({
   component: Dashboard,
   head: () => ({
     meta: [

@@ -2,10 +2,10 @@ import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Suspense } from "react"
 import { type UserPublic, UsersService } from "@/client"
-import AddUser from "@/components/Admin/AddUser"
-import { columns, type UserTableData } from "@/components/Admin/columns"
 import { DataTable } from "@/components/Common/DataTable"
 import PendingUsers from "@/components/Pending/PendingUsers"
+import AddUser from "@/components/Users/AddUser"
+import { columns, type UserTableData } from "@/components/Users/columns"
 import useAuth from "@/hooks/useAuth"
 import { pageTitle } from "@/lib/brand"
 
@@ -17,8 +17,8 @@ function getUsersQueryOptions() {
   }
 }
 
-export const Route = createFileRoute("/_layout/admin")({
-  component: Admin,
+export const Route = createFileRoute("/admin/users")({
+  component: Users,
   beforeLoad: async () => {
     const { data: user } = await UsersService.readUserMe()
     if (!user.is_superuser) {
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/_layout/admin")({
   head: () => ({
     meta: [
       {
-        title: pageTitle("Admin"),
+        title: pageTitle("Users"),
       },
     ],
   }),
@@ -56,7 +56,7 @@ function UsersTable() {
   )
 }
 
-function Admin() {
+function Users() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">

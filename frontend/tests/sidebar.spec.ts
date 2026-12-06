@@ -5,7 +5,7 @@ const center = (box: { y: number; height: number }) => box.y + box.height / 2
 test("header stays fixed and aligned with topbar across collapse", async ({
   page,
 }) => {
-  await page.goto("/")
+  await page.goto("/admin")
   const header = page.locator('[data-sidebar="header"]')
   const trigger = page.locator('[data-sidebar="trigger"]')
   const [expanded, expandedTrigger] = await Promise.all([
@@ -34,4 +34,12 @@ test("header stays fixed and aligned with topbar across collapse", async ({
   expect(
     Math.abs(center(expanded!) - center(expandedTrigger!)),
   ).toBeLessThanOrEqual(1)
+})
+
+test("superuser sees Users item pointing at /admin/users", async ({ page }) => {
+  await page.goto("/admin")
+  await expect(page.getByRole("link", { name: "Users" })).toHaveAttribute(
+    "href",
+    "/admin/users",
+  )
 })

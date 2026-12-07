@@ -6,11 +6,12 @@ from typing import Any
 
 import emails
 import jwt
-from jinja2 import Template
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 from jwt.exceptions import InvalidTokenError
 
 from app.core import security
 from app.core.config import settings
+from app.core.i18n import DEFAULT_LOCALE, available_locales, translate
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -22,13 +23,20 @@ class EmailData:
     subject: str
 
 
+email_templates = Environment(
+    loader=FileSystemLoader(Path(__file__).parent / "email-templates"),
+    autoescape=select_autoescape(),
+)
+
+
 def render_email_template(*, template_name: str, context: dict[str, Any]) -> str:
-    template_str = (
-        Path(__file__).parent / "email-templates" / template_name
-    ).read_text()
-    template: Template = Template(template_str)
-    html_content = template.render(context)
-    return html_content
+    return email_templates.get_template(template_name).render(context)
+
+
+def resolve_email_locale(recipient_locale: str | None, request_locale: str) -> str:
+    if recipient_locale is not None and recipient_locale in available_locales():
+        return recipient_locale
+    return request_locale
 
 
 def send_email(
@@ -57,49 +65,122 @@ def send_email(
     logger.info(f"send email result: {response}")
 
 
-def generate_test_email(email_to: str) -> EmailData:
-    project_name = settings.PROJECT_NAME
-    subject = f"{project_name} - Test email"
+def _render_localized_email(
+    *,
+    template_name: str,
+    locale: str,
+    subject_id: str,
+    message_ids: dict[str, str],
+    values: dict[str, str | int],
+    context: dict[str, str],
+) -> EmailData:
+    variables = {
+        "project": settings.PROJECT_NAME,
+        "year": str(datetime.now(UTC).year),
+        **values,
+    }
+    subject = translate(locale, subject_id, **variables)
+    copy = {
+        field: translate(locale, message_id, **variables)
+        for field, message_id in ({"footer": "email-footer"} | message_ids).items()
+    }
     html_content = render_email_template(
-        template_name="test_email.html",
-        context={"project_name": settings.PROJECT_NAME, "email": email_to},
-    )
-    return EmailData(html_content=html_content, subject=subject)
-
-
-def generate_reset_password_email(email_to: str, email: str, token: str) -> EmailData:
-    project_name = settings.PROJECT_NAME
-    subject = f"{project_name} - Password recovery for user {email}"
-    link = f"{settings.FRONTEND_HOST}/reset-password?token={token}"
-    html_content = render_email_template(
-        template_name="reset_password.html",
+        template_name=template_name,
         context={
+            "locale": locale,
             "project_name": settings.PROJECT_NAME,
-            "username": email,
-            "email": email_to,
-            "valid_hours": settings.EMAIL_RESET_TOKEN_EXPIRE_HOURS,
-            "link": link,
+            "copy": copy,
+            **context,
         },
     )
     return EmailData(html_content=html_content, subject=subject)
 
 
-def generate_new_account_email(
-    email_to: str, username: str, password: str
+def generate_test_email(email_to: str, *, locale: str = DEFAULT_LOCALE) -> EmailData:
+    return _render_localized_email(
+        template_name="test_email.html",
+        locale=locale,
+        subject_id="email-test-subject",
+        message_ids={
+            "title": "email-test-subject",
+            "preview": "email-test-preview",
+            "heading": "email-test-heading",
+            "greeting": "email-greeting",
+            "body": "email-test-body",
+            "recipient": "email-test-recipient",
+            "ignore": "email-test-ignore",
+        },
+        values={},
+        context={"email": email_to},
+    )
+
+
+def generate_reset_password_email(
+    email_to: str,
+    email: str,
+    token: str,
+    *,
+    locale: str = DEFAULT_LOCALE,
 ) -> EmailData:
-    project_name = settings.PROJECT_NAME
-    subject = f"{project_name} - New account for user {username}"
-    html_content = render_email_template(
-        template_name="new_account.html",
+    return _render_localized_email(
+        template_name="reset_password.html",
+        locale=locale,
+        subject_id="email-reset-subject",
+        message_ids={
+            "title": "email-reset-title",
+            "preview": "email-reset-preview",
+            "heading": "email-reset-heading",
+            "greeting": "email-reset-greeting",
+            "body": "email-reset-body",
+            "action": "email-reset-action",
+            "copy_link": "email-copy-link",
+            "expiry": "email-reset-expiry",
+            "ignore": "email-reset-ignore",
+        },
+        values={
+            "email": email,
+            "username": email,
+            "hours": settings.EMAIL_RESET_TOKEN_EXPIRE_HOURS,
+        },
         context={
-            "project_name": settings.PROJECT_NAME,
+            "link": f"{settings.FRONTEND_HOST}/reset-password?token={token}",
+            "email": email_to,
+        },
+    )
+
+
+def generate_new_account_email(
+    email_to: str,
+    username: str,
+    password: str,
+    *,
+    locale: str = DEFAULT_LOCALE,
+) -> EmailData:
+    return _render_localized_email(
+        template_name="new_account.html",
+        locale=locale,
+        subject_id="email-new-account-subject",
+        message_ids={
+            "title": "email-new-account-title",
+            "preview": "email-new-account-preview",
+            "heading": "email-new-account-heading",
+            "greeting": "email-greeting",
+            "body": "email-new-account-body",
+            "username": "email-new-account-username",
+            "password": "email-new-account-password",
+            "dashboard": "email-new-account-dashboard",
+            "action": "email-new-account-action",
+            "copy_link": "email-copy-link",
+            "change": "email-new-account-change",
+        },
+        values={"email": username},
+        context={
             "username": username,
             "password": password,
             "email": email_to,
             "link": settings.FRONTEND_HOST,
         },
     )
-    return EmailData(html_content=html_content, subject=subject)
 
 
 def generate_password_reset_token(email: str) -> str:

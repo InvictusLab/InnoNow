@@ -1,6 +1,6 @@
 import { AxiosError } from "axios"
 
-function extractErrorMessage(err: Error): string {
+function extractErrorMessage(err: Error): string | undefined {
   if (err instanceof AxiosError) {
     const errDetail = (err.response?.data as any)?.detail
     if (Array.isArray(errDetail) && errDetail.length > 0) {
@@ -9,12 +9,10 @@ function extractErrorMessage(err: Error): string {
     if (typeof errDetail === "string") {
       return errDetail
     }
-    return err.message
   }
-  return "Something went wrong."
 }
 
-export const handleError = function (this: (msg: string) => void, err: Error) {
+export const handleError = function (this: (msg?: string) => void, err: Error) {
   const errorMessage = extractErrorMessage(err)
   this(errorMessage)
 }

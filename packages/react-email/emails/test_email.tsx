@@ -14,21 +14,20 @@ export default function TestEmail({
 }: TestEmailProps) {
   return (
     <Layout
-      title={`${project_name} - Test email`}
-      preview={`${project_name} email delivery is working`}
+      title="{{ copy.title }}"
+      preview="{{ copy.preview }}"
       project_name={project_name}
     >
-      <Heading>Test email</Heading>
-      <Text style={bodyTextStyle}>Hi,</Text>
+      <Heading>{"{{ copy.heading }}"}</Heading>
+      <Text style={bodyTextStyle}>{"{{ copy.greeting }}"}</Text>
       <Text style={bodyTextStyle}>
-        This is a test email from {project_name}. If you're reading it, email
-        delivery is configured correctly.
+        {"{{ copy.body }}"}
       </Text>
       <Callout>
-        <Detail label="Sent to" value={email} />
+        <Detail label="{{ copy.recipient }}" value={email} />
       </Callout>
       <Text style={supportingTextStyle}>
-        If you weren't expecting this email, you can safely ignore it.
+        {"{{ copy.ignore }}"}
       </Text>
     </Layout>
   )

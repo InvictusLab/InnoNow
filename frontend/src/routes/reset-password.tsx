@@ -1,3 +1,4 @@
+import { Localized, useLocalization } from "@fluent/react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation } from "@tanstack/react-query"
 import {
@@ -22,7 +23,6 @@ import { LoadingButton } from "@/components/ui/loading-button"
 import { PasswordInput } from "@/components/ui/password-input"
 import { isLoggedIn } from "@/hooks/useAuth"
 import useCustomToast from "@/hooks/useCustomToast"
-import { pageTitle } from "@/lib/brand"
 import { handleError } from "@/utils"
 
 const searchSchema = z.object({
@@ -33,14 +33,14 @@ const formSchema = z
   .object({
     new_password: z
       .string()
-      .min(1, { message: "Password is required" })
-      .min(8, { message: "Password must be at least 8 characters" }),
+      .min(1, { message: "ui-password-required" })
+      .min(8, { message: "ui-password-min" }),
     confirm_password: z
       .string()
-      .min(1, { message: "Password confirmation is required" }),
+      .min(1, { message: "ui-password-confirm-required" }),
   })
   .refine((data) => data.new_password === data.confirm_password, {
-    message: "The passwords don't match",
+    message: "ui-password-mismatch",
     path: ["confirm_password"],
   })
 
@@ -57,16 +57,11 @@ export const Route = createFileRoute("/reset-password")({
       throw redirect({ to: "/login" })
     }
   },
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle("Reset Password"),
-      },
-    ],
-  }),
+  staticData: { titleId: "ui-password-reset" },
 })
 
 function ResetPassword() {
+  const { l10n } = useLocalization()
   const { token } = Route.useSearch()
   const { showSuccessToast, showErrorToast } = useCustomToast()
   const navigate = useNavigate()
@@ -85,7 +80,7 @@ function ResetPassword() {
     mutationFn: (data: { new_password: string; token: string }) =>
       LoginService.resetPassword({ body: data }),
     onSuccess: () => {
-      showSuccessToast("Password updated successfully")
+      showSuccessToast(l10n.getString("ui-password-updated"))
       form.reset()
       navigate({ to: "/login" })
     },
@@ -104,7 +99,9 @@ function ResetPassword() {
           className="flex flex-col gap-6"
         >
           <div className="flex flex-col items-center gap-2 text-center">
-            <h1 className="text-2xl font-bold">Reset Password</h1>
+            <h1 className="text-2xl font-bold">
+              <Localized id="ui-password-reset" />
+            </h1>
           </div>
 
           <div className="grid gap-4">
@@ -113,11 +110,13 @@ function ResetPassword() {
               name="new_password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>New Password</FormLabel>
+                  <FormLabel>
+                    <Localized id="ui-password-new" />
+                  </FormLabel>
                   <FormControl>
                     <PasswordInput
                       data-testid="new-password-input"
-                      placeholder="New Password"
+                      placeholder={l10n.getString("ui-password-new")}
                       {...field}
                     />
                   </FormControl>
@@ -131,11 +130,13 @@ function ResetPassword() {
               name="confirm_password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm Password</FormLabel>
+                  <FormLabel>
+                    <Localized id="ui-password-confirm" />
+                  </FormLabel>
                   <FormControl>
                     <PasswordInput
                       data-testid="confirm-password-input"
-                      placeholder="Confirm Password"
+                      placeholder={l10n.getString("ui-password-confirm")}
                       {...field}
                     />
                   </FormControl>
@@ -149,14 +150,14 @@ function ResetPassword() {
               className="w-full"
               loading={mutation.isPending}
             >
-              Reset Password
+              <Localized id="ui-password-reset" />
             </LoadingButton>
           </div>
 
           <div className="text-center text-sm">
-            Remember your password?{" "}
+            <Localized id="ui-remember-password" />{" "}
             <RouterLink to="/login" className="underline underline-offset-4">
-              Log in
+              <Localized id="ui-login-link" />
             </RouterLink>
           </div>
         </form>

@@ -207,6 +207,10 @@ export type UserCreate = {
      */
     full_name?: string | null;
     /**
+     * Locale
+     */
+    locale?: string | null;
+    /**
      * Password
      */
     password: string;
@@ -232,6 +236,10 @@ export type UserPublic = {
      * Full Name
      */
     full_name?: string | null;
+    /**
+     * Locale
+     */
+    locale?: string | null;
     /**
      * Id
      */
@@ -290,6 +298,10 @@ export type UserUpdate = {
  * UserUpdateMe
  */
 export type UserUpdateMe = {
+    /**
+     * Locale
+     */
+    locale?: string | null;
     /**
      * Full Name
      */

@@ -1,8 +1,21 @@
 import uuid
 from datetime import UTC, datetime
+from typing import Annotated
 
-from pydantic import EmailStr
+from pydantic import AfterValidator, EmailStr
+from pydantic_core import PydanticCustomError
 from sqlmodel import Field, Relationship, SQLModel
+
+from app.core.i18n import available_locales
+
+
+def validate_locale(value: str) -> str:
+    if value not in available_locales():
+        raise PydanticCustomError("unsupported_locale", "Unsupported language")
+    return value
+
+
+SupportedLocale = Annotated[str, AfterValidator(validate_locale)]
 
 
 def get_datetime_utc() -> datetime:
@@ -19,6 +32,7 @@ class UserBase(SQLModel):
 
 # Properties to receive via API on creation
 class UserCreate(UserBase):
+    locale: SupportedLocale | None = None
     password: str = Field(min_length=8, max_length=128)
 
 
@@ -38,6 +52,7 @@ class UserUpdate(SQLModel):
 
 
 class UserUpdateMe(SQLModel):
+    locale: SupportedLocale | None = None
     full_name: str | None = Field(default=None, max_length=255)
     email: EmailStr | None = Field(default=None, max_length=255)
 
@@ -49,6 +64,7 @@ class UpdatePassword(SQLModel):
 
 # Database model, database table inferred from class name
 class User(UserBase, table=True):
+    locale: str | None = Field(default=None, max_length=255)
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     hashed_password: str
     created_at: datetime | None = Field(default_factory=get_datetime_utc)
@@ -57,6 +73,7 @@ class User(UserBase, table=True):
 
 # Properties to return via API, id is always required
 class UserPublic(UserBase):
+    locale: str | None = None
     id: uuid.UUID
     created_at: datetime | None = None
 

@@ -1,29 +1,26 @@
+import { Localized, useLocalization } from "@fluent/react"
 import { createFileRoute } from "@tanstack/react-router"
 import useAuth from "@/hooks/useAuth"
-import { pageTitle } from "@/lib/brand"
 
 export const Route = createFileRoute("/admin/")({
   component: Dashboard,
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle("Dashboard"),
-      },
-    ],
-  }),
+  staticData: { titleId: "ui-dashboard" },
 })
 
 function Dashboard() {
+  const { l10n } = useLocalization()
   const { user: currentUser } = useAuth()
 
   return (
     <div>
       <div>
         <h1 className="text-2xl truncate max-w-sm">
-          Hi, {currentUser?.full_name || currentUser?.email} 👋
+          {l10n.getString("ui-dashboard-greeting", {
+            name: currentUser?.full_name || currentUser?.email || "",
+          })}
         </h1>
         <p className="text-muted-foreground">
-          Welcome back, nice to see you again!!!
+          <Localized id="ui-dashboard-welcome" />
         </p>
       </div>
     </div>

@@ -13,15 +13,15 @@ import { type Item, Main } from "./Main"
 import { User } from "./User"
 
 const baseItems: Item[] = [
-  { icon: Home, title: "Dashboard", path: "/admin" },
-  { icon: Briefcase, title: "Items", path: "/admin/items" },
+  { icon: Home, titleId: "ui-dashboard", path: "/admin" },
+  { icon: Briefcase, titleId: "ui-items", path: "/admin/items" },
 ]
 
 export function AppSidebar() {
   const { user: currentUser } = useAuth()
 
   const items = currentUser?.is_superuser
-    ? [...baseItems, { icon: Users, title: "Users", path: "/admin/users" }]
+    ? [...baseItems, { icon: Users, titleId: "ui-users", path: "/admin/users" }]
     : baseItems
 
   return (

@@ -1,3 +1,4 @@
+import { Localized } from "@fluent/react"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
@@ -12,12 +13,22 @@ const PendingUsers = () => (
   <Table>
     <TableHeader>
       <TableRow>
-        <TableHead>Full Name</TableHead>
-        <TableHead>Email</TableHead>
-        <TableHead>Role</TableHead>
-        <TableHead>Status</TableHead>
         <TableHead>
-          <span className="sr-only">Actions</span>
+          <Localized id="ui-full-name" />
+        </TableHead>
+        <TableHead>
+          <Localized id="ui-email" />
+        </TableHead>
+        <TableHead>
+          <Localized id="ui-role" />
+        </TableHead>
+        <TableHead>
+          <Localized id="ui-status" />
+        </TableHead>
+        <TableHead>
+          <span className="sr-only">
+            <Localized id="ui-actions" />
+          </span>
         </TableHead>
       </TableRow>
     </TableHeader>

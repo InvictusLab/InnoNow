@@ -1,3 +1,4 @@
+import { useLocalization } from "@fluent/react"
 import * as React from "react"
 import * as LabelPrimitive from "@radix-ui/react-label"
 import { Slot } from "@radix-ui/react-slot"
@@ -135,7 +136,9 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
 
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   const { error, formMessageId } = useFormField()
-  const body = error ? String(error?.message ?? "") : props.children
+  const { l10n } = useLocalization()
+  const message = error?.message
+  const body = message ? l10n.getString(message, undefined, message) : props.children
 
   if (!body) {
     return null

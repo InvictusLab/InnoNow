@@ -6,41 +6,35 @@ import { Link } from "../ui/Link"
 
 type ResetPasswordProps = {
   project_name: string
-  username: string
   link: string
-  valid_hours: string
 }
 
 export default function ResetPassword({
   project_name = "{{ project_name }}",
-  username = "{{ username }}",
   link = "{{ link }}",
-  valid_hours = "{{ valid_hours }}",
 }: ResetPasswordProps) {
   return (
     <Layout
-      title={`${project_name} - Password recovery`}
-      preview={`Reset your ${project_name} password`}
+      title="{{ copy.title }}"
+      preview="{{ copy.preview }}"
       project_name={project_name}
     >
-      <Heading>Reset your password</Heading>
-      <Text style={bodyTextStyle}>Hi {username},</Text>
+      <Heading>{"{{ copy.heading }}"}</Heading>
+      <Text style={bodyTextStyle}>{"{{ copy.greeting }}"}</Text>
       <Text style={bodyTextStyle}>
-        We've received a request to reset the password for your {project_name}{" "}
-        account. Choose a new one by clicking the button below:
+        {"{{ copy.body }}"}
       </Text>
-      <LinkButton href={link}>Reset password</LinkButton>
+      <LinkButton href={link}>{"{{ copy.action }}"}</LinkButton>
       <Text style={supportingTextStyle}>
-        Or copy and paste this link into your browser:
+        {"{{ copy.copy_link }}"}
         <br />
         <Link href={link}>{link}</Link>
       </Text>
       <Text style={supportingTextStyle}>
-        This link will expire in {valid_hours} hours.
+        {"{{ copy.expiry }}"}
       </Text>
       <Text style={supportingTextStyle}>
-        If you didn't request a password recovery, you can safely ignore this
-        email.
+        {"{{ copy.ignore }}"}
       </Text>
     </Layout>
   )

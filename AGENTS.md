@@ -48,7 +48,7 @@ These commit rules take precedence over skill and plugin conventions.
 | Area | Allowed scopes |
 | --- | --- |
 | Features | `auth` (sign-up, login, tokens, password recovery), `users` (account settings and administration), `items` (item management) |
-| Shared interface | `ui` (components, layout, navigation, themes), `email` (delivery, templates, exported HTML) |
+| Shared interface | `ui` (components, layout, navigation, themes), `email` (delivery, templates, exported HTML), `i18n` (localization, Fluent catalogs, locale negotiation) |
 | Infrastructure | `api` (shared FastAPI infrastructure), `db` (database and migration setup), `deploy` (containers, Compose, deployment) |
 | Engineering | `docs` (documentation), `deps` (dependencies and lockfiles), `ci` (CI workflows), `tooling` (build scripts, code generation, local checks), `agents` (AI instructions and skills) |
 | Cross-domain | `innonow` (inseparable changes across registered domains only) |

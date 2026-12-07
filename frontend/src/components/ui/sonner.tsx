@@ -1,5 +1,6 @@
 "use client"
 
+import { useLocalization } from "@fluent/react"
 import {
   CircleCheckIcon,
   InfoIcon,
@@ -10,12 +11,15 @@ import {
 import { useTheme } from "@/components/theme-provider"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 
-const Toaster = ({ ...props }: ToasterProps) => {
+const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
+  const { l10n } = useLocalization()
   const { theme } = useTheme()
 
   return (
     <Sonner
       theme={theme}
+      toastOptions={{ closeButtonAriaLabel: l10n.getString("ui-close"), ...toastOptions }}
+      containerAriaLabel={l10n.getString("ui-notifications")}
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,

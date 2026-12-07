@@ -1,7 +1,14 @@
+import { useMemo } from "react"
+import { useLanguage } from "@/i18n/LanguageProvider"
 import { APP_NAME } from "@/lib/brand"
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
+  const { locale } = useLanguage()
+  const currentYear = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale, { year: "numeric" }).format(new Date()),
+    [locale],
+  )
 
   return (
     <footer className="border-t py-4 px-6 flex flex-col items-center sm:flex-row">

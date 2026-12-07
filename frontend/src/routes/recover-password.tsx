@@ -1,3 +1,4 @@
+import { Localized, useLocalization } from "@fluent/react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation } from "@tanstack/react-query"
 import {
@@ -21,11 +22,10 @@ import { Input } from "@/components/ui/input"
 import { LoadingButton } from "@/components/ui/loading-button"
 import { isLoggedIn } from "@/hooks/useAuth"
 import useCustomToast from "@/hooks/useCustomToast"
-import { pageTitle } from "@/lib/brand"
 import { handleError } from "@/utils"
 
 const formSchema = z.object({
-  email: z.email({ message: "Invalid email address" }),
+  email: z.email({ message: "ui-email-invalid" }),
 })
 
 type FormData = z.infer<typeof formSchema>
@@ -39,16 +39,11 @@ export const Route = createFileRoute("/recover-password")({
       })
     }
   },
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle("Recover Password"),
-      },
-    ],
-  }),
+  staticData: { titleId: "ui-password-recover" },
 })
 
 function RecoverPassword() {
+  const { l10n } = useLocalization()
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -66,7 +61,7 @@ function RecoverPassword() {
   const mutation = useMutation({
     mutationFn: recoverPassword,
     onSuccess: () => {
-      showSuccessToast("Password recovery email sent successfully")
+      showSuccessToast(l10n.getString("ui-password-recovery-sent"))
       form.reset()
     },
     onError: handleError.bind(showErrorToast),
@@ -81,11 +76,14 @@ function RecoverPassword() {
     <AuthLayout>
       <Form {...form}>
         <form
+          noValidate
           onSubmit={form.handleSubmit(onSubmit)}
           className="flex flex-col gap-6"
         >
           <div className="flex flex-col items-center gap-2 text-center">
-            <h1 className="text-2xl font-bold">Password Recovery</h1>
+            <h1 className="text-2xl font-bold">
+              <Localized id="ui-password-recovery" />
+            </h1>
           </div>
 
           <div className="grid gap-4">
@@ -94,7 +92,9 @@ function RecoverPassword() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>
+                    <Localized id="ui-email" />
+                  </FormLabel>
                   <FormControl>
                     <Input
                       data-testid="email-input"
@@ -113,14 +113,14 @@ function RecoverPassword() {
               className="w-full"
               loading={mutation.isPending}
             >
-              Continue
+              <Localized id="ui-continue" />
             </LoadingButton>
           </div>
 
           <div className="text-center text-sm">
-            Remember your password?{" "}
+            <Localized id="ui-remember-password" />{" "}
             <RouterLink to="/login" className="underline underline-offset-4">
-              Log in
+              <Localized id="ui-login-link" />
             </RouterLink>
           </div>
         </form>

@@ -20,31 +20,30 @@ export default function NewAccount({
 }: NewAccountProps) {
   return (
     <Layout
-      title={`${project_name} - New account`}
-      preview={`Your ${project_name} account is ready`}
+      title="{{ copy.title }}"
+      preview="{{ copy.preview }}"
       project_name={project_name}
     >
-      <Heading>Welcome to {project_name}!</Heading>
-      <Text style={bodyTextStyle}>Hi,</Text>
+      <Heading>{"{{ copy.heading }}"}</Heading>
+      <Text style={bodyTextStyle}>{"{{ copy.greeting }}"}</Text>
       <Text style={bodyTextStyle}>
-        Your account has been successfully created and is ready to use. These
-        are your credentials:
+        {"{{ copy.body }}"}
       </Text>
       <Callout>
-        <Detail label="Username" value={username} />
-        <Detail label="Password" value={password} />
+        <Detail label="{{ copy.username }}" value={username} />
+        <Detail label="{{ copy.password }}" value={password} />
       </Callout>
       <Text style={bodyTextStyle}>
-        Get started by signing in to your dashboard:
+        {"{{ copy.dashboard }}"}
       </Text>
-      <LinkButton href={link}>Go to Dashboard</LinkButton>
+      <LinkButton href={link}>{"{{ copy.action }}"}</LinkButton>
       <Text style={supportingTextStyle}>
-        Or copy and paste this link into your browser:
+        {"{{ copy.copy_link }}"}
         <br />
         <Link href={link}>{link}</Link>
       </Text>
       <Text style={supportingTextStyle}>
-        For security reasons, change your password after your first sign in.
+        {"{{ copy.change }}"}
       </Text>
     </Layout>
   )

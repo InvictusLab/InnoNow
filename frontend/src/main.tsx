@@ -11,20 +11,31 @@ import ReactDOM from "react-dom/client"
 import { client } from "./client/client.gen"
 import { ThemeProvider } from "./components/theme-provider"
 import { Toaster } from "./components/ui/sonner"
+import { getAccessToken, setAccessToken } from "./hooks/useCurrentUser"
+import { LanguageProvider } from "./i18n/LanguageProvider"
+import { getRequestLanguage } from "./i18n/resources"
 import "./index.css"
 import { routeTree } from "./routeTree.gen"
 
 client.setConfig({
   baseURL: import.meta.env.VITE_API_URL ?? "",
-  auth: () => localStorage.getItem("access_token") || "",
+  auth: () => getAccessToken() || "",
+})
+
+client.instance.interceptors.request.use((config) => {
+  if (!config.headers.has("Accept-Language")) {
+    config.headers.set("Accept-Language", getRequestLanguage())
+  }
+  return config
 })
 
 const handleApiError = (error: Error) => {
   if (
     error instanceof AxiosError &&
-    [401, 403].includes(error.response?.status ?? 0)
+    [401, 403].includes(error.response?.status ?? 0) &&
+    error.config?.headers.get("Authorization") === `Bearer ${getAccessToken()}`
   ) {
-    localStorage.removeItem("access_token")
+    setAccessToken(null)
     window.location.href = "/login"
   }
 }
@@ -48,8 +59,10 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
-        <Toaster richColors closeButton />
+        <LanguageProvider>
+          <RouterProvider router={router} />
+          <Toaster richColors closeButton />
+        </LanguageProvider>
       </QueryClientProvider>
     </ThemeProvider>
   </StrictMode>,

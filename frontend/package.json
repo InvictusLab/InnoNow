@@ -13,6 +13,8 @@
     "test:ui": "bunx playwright test --ui"
   },
   "dependencies": {
+    "@fluent/bundle": "^0.19.1",
+    "@fluent/react": "^0.15.2",
     "@hookform/resolvers": "^6.0.1",
     "@radix-ui/react-avatar": "^1.3.1",
     "@radix-ui/react-checkbox": "^1.4.1",

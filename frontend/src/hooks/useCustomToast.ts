@@ -1,15 +1,17 @@
+import { useLocalization } from "@fluent/react"
 import { toast } from "sonner"
 
 const useCustomToast = () => {
+  const { l10n } = useLocalization()
   const showSuccessToast = (description: string) => {
-    toast.success("Success!", {
+    toast.success(l10n.getString("ui-success"), {
       description,
     })
   }
 
-  const showErrorToast = (description: string) => {
-    toast.error("Something went wrong!", {
-      description,
+  const showErrorToast = (description?: string) => {
+    toast.error(l10n.getString("ui-error-toast"), {
+      description: description ?? l10n.getString("ui-unknown-error"),
     })
   }
 

@@ -1,3 +1,4 @@
+import { useLocalization } from "@fluent/react"
 import { Link as RouterLink, useRouterState } from "@tanstack/react-router"
 import type { LucideIcon } from "lucide-react"
 
@@ -12,7 +13,7 @@ import {
 
 export type Item = {
   icon: LucideIcon
-  title: string
+  titleId: string
   path: string
 }
 
@@ -22,6 +23,7 @@ interface MainProps {
 
 export function Main({ items }: MainProps) {
   const { isMobile, setOpenMobile } = useSidebar()
+  const { l10n } = useLocalization()
   const router = useRouterState()
   const currentPath = router.location.pathname
 
@@ -37,17 +39,14 @@ export function Main({ items }: MainProps) {
         <SidebarMenu>
           {items.map((item) => {
             const isActive = currentPath === item.path
+            const title = l10n.getString(item.titleId)
 
             return (
-              <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton
-                  tooltip={item.title}
-                  isActive={isActive}
-                  asChild
-                >
+              <SidebarMenuItem key={item.path}>
+                <SidebarMenuButton tooltip={title} isActive={isActive} asChild>
                   <RouterLink to={item.path} onClick={handleMenuClick}>
                     <item.icon />
-                    <span>{item.title}</span>
+                    <span>{title}</span>
                   </RouterLink>
                 </SidebarMenuButton>
               </SidebarMenuItem>

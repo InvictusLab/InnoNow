@@ -1,3 +1,4 @@
+import { Localized } from "@fluent/react"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Suspense } from "react"
@@ -7,7 +8,6 @@ import PendingUsers from "@/components/Pending/PendingUsers"
 import AddUser from "@/components/Users/AddUser"
 import { columns, type UserTableData } from "@/components/Users/columns"
 import useAuth from "@/hooks/useAuth"
-import { pageTitle } from "@/lib/brand"
 
 function getUsersQueryOptions() {
   return {
@@ -27,13 +27,7 @@ export const Route = createFileRoute("/admin/users")({
       })
     }
   },
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle("Users"),
-      },
-    ],
-  }),
+  staticData: { titleId: "ui-users" },
 })
 
 function UsersTableContent() {
@@ -61,9 +55,11 @@ function Users() {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Users</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            <Localized id="ui-users" />
+          </h1>
           <p className="text-muted-foreground">
-            Manage user accounts and permissions
+            <Localized id="ui-users-description" />
           </p>
         </div>
         <AddUser />

@@ -1,3 +1,4 @@
+import { Localized } from "@fluent/react"
 import { Link as RouterLink } from "@tanstack/react-router"
 import { ChevronsUpDown, LogOut, Settings } from "lucide-react"
 
@@ -82,12 +83,12 @@ export function User({ user }: { user: any }) {
             <RouterLink to="/admin/settings" onClick={handleMenuClick}>
               <DropdownMenuItem>
                 <Settings />
-                User Settings
+                <Localized id="ui-user-settings" />
               </DropdownMenuItem>
             </RouterLink>
             <DropdownMenuItem onClick={handleLogout}>
               <LogOut />
-              Log Out
+              <Localized id="ui-logout" />
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

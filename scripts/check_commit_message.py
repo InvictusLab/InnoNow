@@ -24,6 +24,7 @@ SCOPES = [
     "items",
     "ui",
     "email",
+    "i18n",
     "api",
     "db",
     "deploy",
@@ -43,7 +44,7 @@ def validate(message: bytes) -> None:
     if b"\r" in message or b"\n" in message:
         raise ValueError("Use a single line with an optional final LF or CRLF.")
     text = message.decode("utf-8")
-    match = re.fullmatch(r"([a-z]+)\(([a-z]+)\): (.+)", text)
+    match = re.fullmatch(r"([a-z]+)\(([a-z0-9]+)\): (.+)", text)
     if not match:
         raise ValueError(f"Expected <type>(<scope>): <subject>, e.g. {EXAMPLE}")
     commit_type, scope, subject = match.groups()

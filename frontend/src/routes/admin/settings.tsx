@@ -1,26 +1,20 @@
+import { Localized } from "@fluent/react"
 import { createFileRoute } from "@tanstack/react-router"
 import ChangePassword from "@/components/UserSettings/ChangePassword"
 import DeleteAccount from "@/components/UserSettings/DeleteAccount"
 import UserInformation from "@/components/UserSettings/UserInformation"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import useAuth from "@/hooks/useAuth"
-import { pageTitle } from "@/lib/brand"
 
 const tabsConfig = [
-  { value: "my-profile", title: "My profile", component: UserInformation },
-  { value: "password", title: "Password", component: ChangePassword },
-  { value: "danger-zone", title: "Danger zone", component: DeleteAccount },
+  { value: "my-profile", titleId: "ui-profile", component: UserInformation },
+  { value: "password", titleId: "ui-password", component: ChangePassword },
+  { value: "danger-zone", titleId: "ui-danger-zone", component: DeleteAccount },
 ]
 
 export const Route = createFileRoute("/admin/settings")({
   component: UserSettings,
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle("Settings"),
-      },
-    ],
-  }),
+  staticData: { titleId: "ui-settings" },
 })
 
 function UserSettings() {
@@ -36,9 +30,11 @@ function UserSettings() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">User Settings</h1>
+        <h1 className="text-2xl font-bold tracking-tight">
+          <Localized id="ui-user-settings" />
+        </h1>
         <p className="text-muted-foreground">
-          Manage your account settings and preferences
+          <Localized id="ui-user-settings-description" />
         </p>
       </div>
 
@@ -46,7 +42,7 @@ function UserSettings() {
         <TabsList>
           {finalTabs.map((tab) => (
             <TabsTrigger key={tab.value} value={tab.value}>
-              {tab.title}
+              <Localized id={tab.titleId} />
             </TabsTrigger>
           ))}
         </TabsList>

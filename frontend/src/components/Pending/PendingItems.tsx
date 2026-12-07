@@ -1,3 +1,4 @@
+import { Localized } from "@fluent/react"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
@@ -12,11 +13,19 @@ const PendingItems = () => (
   <Table>
     <TableHeader>
       <TableRow>
-        <TableHead>ID</TableHead>
-        <TableHead>Title</TableHead>
-        <TableHead>Description</TableHead>
         <TableHead>
-          <span className="sr-only">Actions</span>
+          <Localized id="ui-id" />
+        </TableHead>
+        <TableHead>
+          <Localized id="ui-title" />
+        </TableHead>
+        <TableHead>
+          <Localized id="ui-description" />
+        </TableHead>
+        <TableHead>
+          <span className="sr-only">
+            <Localized id="ui-actions" />
+          </span>
         </TableHead>
       </TableRow>
     </TableHeader>

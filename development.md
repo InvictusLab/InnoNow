@@ -147,3 +147,15 @@ To run the `pre-commit` checks on all files, run this command from the project r
 ```bash
 uv run prek run --all-files
 ```
+
+## Adding a language
+
+Copy [the English Fluent catalog](backend/app/locales/en.ftl) to
+`backend/app/locales/<language-tag>.ftl`, for example `fr.ftl`. Set
+`locale-name` to the language's own name and translate the messages while
+keeping their IDs and variable names. React, FastAPI, and email rendering
+discover the file from the same directory. Missing translations fall back
+to English.
+
+Run the backend catalog tests from `backend/` with
+`uv run pytest tests/test_i18n.py`, then rebuild and deploy as usual.

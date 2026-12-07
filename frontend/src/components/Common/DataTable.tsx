@@ -1,3 +1,4 @@
+import { Localized, useLocalization } from "@fluent/react"
 import {
   type ColumnDef,
   createPaginatedRowModel,
@@ -13,6 +14,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from "lucide-react"
+import { useMemo } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -31,6 +33,8 @@ import {
   TableRow,
 } from "@/components/ui/table"
 
+import { useLanguage } from "@/i18n/LanguageProvider"
+
 const dataTableFeatures = tableFeatures({
   rowPaginationFeature,
   paginatedRowModel: createPaginatedRowModel(),
@@ -47,11 +51,16 @@ export function DataTable<TData extends RowData>({
   columns,
   data,
 }: DataTableProps<TData>) {
+  const { l10n } = useLocalization()
+  const { locale } = useLanguage()
+  const numberFormat = useMemo(() => new Intl.NumberFormat(locale), [locale])
   const table = useTable({
     features: dataTableFeatures,
     data,
     columns,
   })
+
+  const { pageIndex, pageSize } = table.state.pagination
 
   return (
     <div className="flex flex-col gap-4">
@@ -91,7 +100,7 @@ export function DataTable<TData extends RowData>({
                 colSpan={columns.length}
                 className="h-32 text-center text-muted-foreground"
               >
-                No results found.
+                <Localized id="ui-no-results" />
               </TableCell>
             </TableRow>
           )}
@@ -102,35 +111,32 @@ export function DataTable<TData extends RowData>({
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 border-t bg-muted/20">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="text-sm text-muted-foreground">
-              Showing{" "}
-              {table.state.pagination.pageIndex *
-                table.state.pagination.pageSize +
-                1}{" "}
-              to{" "}
-              {Math.min(
-                (table.state.pagination.pageIndex + 1) *
-                  table.state.pagination.pageSize,
-                data.length,
-              )}{" "}
-              of{" "}
-              <span className="font-medium text-foreground">{data.length}</span>{" "}
-              entries
+              {l10n.getString("ui-table-range", {
+                first: pageIndex * pageSize + 1,
+                last: Math.min((pageIndex + 1) * pageSize, data.length),
+                total: data.length,
+              })}
             </div>
             <div className="flex items-center gap-x-2">
-              <p className="text-sm text-muted-foreground">Rows per page</p>
+              <p className="text-sm text-muted-foreground">
+                <Localized id="ui-rows-per-page" />
+              </p>
               <Select
                 value={`${table.state.pagination.pageSize}`}
                 onValueChange={(value) => {
                   table.setPageSize(Number(value))
                 }}
               >
-                <SelectTrigger className="h-8 w-[70px]">
-                  <SelectValue placeholder={table.state.pagination.pageSize} />
+                <SelectTrigger
+                  className="h-8 w-[70px]"
+                  aria-label={l10n.getString("ui-rows-per-page")}
+                >
+                  <SelectValue placeholder={numberFormat.format(pageSize)} />
                 </SelectTrigger>
                 <SelectContent side="top">
                   {[5, 10, 25, 50].map((pageSize) => (
                     <SelectItem key={pageSize} value={`${pageSize}`}>
-                      {pageSize}
+                      {numberFormat.format(pageSize)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -140,14 +146,10 @@ export function DataTable<TData extends RowData>({
 
           <div className="flex items-center gap-x-6">
             <div className="flex items-center gap-x-1 text-sm text-muted-foreground">
-              <span>Page</span>
-              <span className="font-medium text-foreground">
-                {table.state.pagination.pageIndex + 1}
-              </span>
-              <span>of</span>
-              <span className="font-medium text-foreground">
-                {table.getPageCount()}
-              </span>
+              {l10n.getString("ui-table-page", {
+                current: pageIndex + 1,
+                total: table.getPageCount(),
+              })}
             </div>
 
             <div className="flex items-center gap-x-1">
@@ -158,7 +160,9 @@ export function DataTable<TData extends RowData>({
                 onClick={() => table.setPageIndex(0)}
                 disabled={!table.getCanPreviousPage()}
               >
-                <span className="sr-only">Go to first page</span>
+                <span className="sr-only">
+                  <Localized id="ui-page-first" />
+                </span>
                 <ChevronsLeft className="h-4 w-4" />
               </Button>
               <Button
@@ -168,7 +172,9 @@ export function DataTable<TData extends RowData>({
                 onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
               >
-                <span className="sr-only">Go to previous page</span>
+                <span className="sr-only">
+                  <Localized id="ui-page-previous" />
+                </span>
                 <ChevronLeft className="h-4 w-4" />
               </Button>
               <Button
@@ -178,7 +184,9 @@ export function DataTable<TData extends RowData>({
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
               >
-                <span className="sr-only">Go to next page</span>
+                <span className="sr-only">
+                  <Localized id="ui-page-next" />
+                </span>
                 <ChevronRight className="h-4 w-4" />
               </Button>
               <Button
@@ -188,7 +196,9 @@ export function DataTable<TData extends RowData>({
                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                 disabled={!table.getCanNextPage()}
               >
-                <span className="sr-only">Go to last page</span>
+                <span className="sr-only">
+                  <Localized id="ui-page-last" />
+                </span>
                 <ChevronsRight className="h-4 w-4" />
               </Button>
             </div>

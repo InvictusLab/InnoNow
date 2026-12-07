@@ -1,3 +1,4 @@
+import { Localized, useLocalization } from "@fluent/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { Trash2 } from "lucide-react"
 import { useState } from "react"
@@ -25,6 +26,7 @@ interface DeleteItemProps {
 }
 
 const DeleteItem = ({ id, onSuccess }: DeleteItemProps) => {
+  const { l10n } = useLocalization()
   const [isOpen, setIsOpen] = useState(false)
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
@@ -37,7 +39,7 @@ const DeleteItem = ({ id, onSuccess }: DeleteItemProps) => {
   const mutation = useMutation({
     mutationFn: deleteItem,
     onSuccess: () => {
-      showSuccessToast("The item was deleted successfully")
+      showSuccessToast(l10n.getString("ui-item-deleted"))
       setIsOpen(false)
       onSuccess()
     },
@@ -59,22 +61,23 @@ const DeleteItem = ({ id, onSuccess }: DeleteItemProps) => {
         onClick={() => setIsOpen(true)}
       >
         <Trash2 />
-        Delete Item
+        <Localized id="ui-item-delete" />
       </DropdownMenuItem>
       <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
-            <DialogTitle>Delete Item</DialogTitle>
+            <DialogTitle>
+              <Localized id="ui-item-delete" />
+            </DialogTitle>
             <DialogDescription>
-              This item will be permanently deleted. Are you sure? You will not
-              be able to undo this action.
+              <Localized id="ui-item-delete-description" />
             </DialogDescription>
           </DialogHeader>
 
           <DialogFooter className="mt-4">
             <DialogClose asChild>
               <Button variant="outline" disabled={mutation.isPending}>
-                Cancel
+                <Localized id="ui-cancel" />
               </Button>
             </DialogClose>
             <LoadingButton
@@ -82,7 +85,7 @@ const DeleteItem = ({ id, onSuccess }: DeleteItemProps) => {
               type="submit"
               loading={mutation.isPending}
             >
-              Delete
+              <Localized id="ui-delete" />
             </LoadingButton>
           </DialogFooter>
         </form>

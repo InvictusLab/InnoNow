@@ -1,3 +1,4 @@
+import { Localized, useLocalization } from "@fluent/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form"
 
@@ -19,6 +20,7 @@ import useCustomToast from "@/hooks/useCustomToast"
 import { handleError } from "@/utils"
 
 const DeleteConfirmation = () => {
+  const { l10n } = useLocalization()
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
   const { handleSubmit } = useForm()
@@ -27,7 +29,7 @@ const DeleteConfirmation = () => {
   const mutation = useMutation({
     mutationFn: () => UsersService.deleteUserMe(),
     onSuccess: () => {
-      showSuccessToast("Your account has been successfully deleted")
+      showSuccessToast(l10n.getString("ui-account-deleted"))
       logout()
     },
     onError: handleError.bind(showErrorToast),
@@ -44,25 +46,27 @@ const DeleteConfirmation = () => {
     <Dialog>
       <DialogTrigger asChild>
         <Button variant="destructive" className="mt-3">
-          Delete Account
+          <Localized id="ui-account-delete" />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
-            <DialogTitle>Confirmation Required</DialogTitle>
-            <DialogDescription>
-              All your account data will be{" "}
-              <strong>permanently deleted.</strong> If you are sure, please
-              click <strong>"Confirm"</strong> to proceed. This action cannot be
-              undone.
-            </DialogDescription>
+            <DialogTitle>
+              <Localized id="ui-confirmation-required" />
+            </DialogTitle>
+            <Localized
+              id="ui-account-delete-confirmation"
+              elems={{ strong: <strong /> }}
+            >
+              <DialogDescription />
+            </Localized>
           </DialogHeader>
 
           <DialogFooter className="mt-4">
             <DialogClose asChild>
               <Button variant="outline" disabled={mutation.isPending}>
-                Cancel
+                <Localized id="ui-cancel" />
               </Button>
             </DialogClose>
             <LoadingButton
@@ -70,7 +74,7 @@ const DeleteConfirmation = () => {
               type="submit"
               loading={mutation.isPending}
             >
-              Delete
+              <Localized id="ui-delete" />
             </LoadingButton>
           </DialogFooter>
         </form>

@@ -1,18 +1,22 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 
 import {
   type Body_login_login_access_token as AccessToken,
   LoginService,
-  type UserPublic,
   type UserRegister,
   UsersService,
 } from "@/client"
 import { handleError } from "@/utils"
+import {
+  getAccessToken,
+  setAccessToken,
+  useCurrentUser,
+} from "./useCurrentUser"
 import useCustomToast from "./useCustomToast"
 
 const isLoggedIn = () => {
-  return localStorage.getItem("access_token") !== null
+  return getAccessToken() !== null
 }
 
 const useAuth = () => {
@@ -20,11 +24,7 @@ const useAuth = () => {
   const queryClient = useQueryClient()
   const { showErrorToast } = useCustomToast()
 
-  const { data: user } = useQuery<UserPublic | null, Error>({
-    queryKey: ["currentUser"],
-    queryFn: async () => (await UsersService.readUserMe()).data,
-    enabled: isLoggedIn(),
-  })
+  const { query } = useCurrentUser()
 
   const signUpMutation = useMutation({
     mutationFn: (data: UserRegister) =>
@@ -42,7 +42,8 @@ const useAuth = () => {
     const response = await LoginService.loginAccessToken({
       body: data,
     })
-    localStorage.setItem("access_token", response.data.access_token)
+    queryClient.removeQueries({ queryKey: ["currentUser"] })
+    setAccessToken(response.data.access_token)
   }
 
   const loginMutation = useMutation({
@@ -54,7 +55,8 @@ const useAuth = () => {
   })
 
   const logout = () => {
-    localStorage.removeItem("access_token")
+    setAccessToken(null)
+    queryClient.removeQueries({ queryKey: ["currentUser"] })
     navigate({ to: "/login" })
   }
 
@@ -62,7 +64,7 @@ const useAuth = () => {
     signUpMutation,
     loginMutation,
     logout,
-    user,
+    user: query.data,
   }
 }
 

@@ -10,6 +10,7 @@ WORKDIR /app/frontend
 RUN bun install
 
 COPY ./frontend /app/frontend
+COPY ./backend/app/locales /app/backend/app/locales
 
 ARG VITE_API_URL=
 

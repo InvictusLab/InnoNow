@@ -1,3 +1,4 @@
+import { Localized } from "@fluent/react"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { Search } from "lucide-react"
@@ -7,7 +8,6 @@ import { DataTable } from "@/components/Common/DataTable"
 import AddItem from "@/components/Items/AddItem"
 import { columns } from "@/components/Items/columns"
 import PendingItems from "@/components/Pending/PendingItems"
-import { pageTitle } from "@/lib/brand"
 
 function getItemsQueryOptions() {
   return {
@@ -19,13 +19,7 @@ function getItemsQueryOptions() {
 
 export const Route = createFileRoute("/admin/items")({
   component: Items,
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle("Items"),
-      },
-    ],
-  }),
+  staticData: { titleId: "ui-items" },
 })
 
 function ItemsTableContent() {
@@ -37,8 +31,12 @@ function ItemsTableContent() {
         <div className="rounded-full bg-muted p-4 mb-4">
           <Search className="h-8 w-8 text-muted-foreground" />
         </div>
-        <h3 className="text-lg font-semibold">You don't have any items yet</h3>
-        <p className="text-muted-foreground">Add a new item to get started</p>
+        <h3 className="text-lg font-semibold">
+          <Localized id="ui-items-empty" />
+        </h3>
+        <p className="text-muted-foreground">
+          <Localized id="ui-items-add-first" />
+        </p>
       </div>
     )
   }
@@ -59,8 +57,12 @@ function Items() {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Items</h1>
-          <p className="text-muted-foreground">Create and manage your items</p>
+          <h1 className="text-2xl font-bold tracking-tight">
+            <Localized id="ui-items" />
+          </h1>
+          <p className="text-muted-foreground">
+            <Localized id="ui-items-description" />
+          </p>
         </div>
         <AddItem />
       </div>

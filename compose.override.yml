@@ -50,6 +50,9 @@ services:
           target: /app/backend
           ignore:
             - .venv
+            - app/locales
+        - path: ./backend/app/locales
+          action: rebuild
         - path: ./backend/pyproject.toml
           action: rebuild
         - path: ./frontend

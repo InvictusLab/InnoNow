@@ -1,3 +1,4 @@
+import { Localized, useLocalization } from "@fluent/react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   createFileRoute,
@@ -19,22 +20,21 @@ import { Input } from "@/components/ui/input"
 import { LoadingButton } from "@/components/ui/loading-button"
 import { PasswordInput } from "@/components/ui/password-input"
 import useAuth, { isLoggedIn } from "@/hooks/useAuth"
-import { pageTitle } from "@/lib/brand"
 
 const formSchema = z
   .object({
-    email: z.email({ message: "Invalid email address" }),
-    full_name: z.string().min(1, { message: "Full Name is required" }),
+    email: z.email({ message: "ui-email-invalid" }),
+    full_name: z.string().min(1, { message: "ui-full-name-required" }),
     password: z
       .string()
-      .min(1, { message: "Password is required" })
-      .min(8, { message: "Password must be at least 8 characters" }),
+      .min(1, { message: "ui-password-required" })
+      .min(8, { message: "ui-password-min" }),
     confirm_password: z
       .string()
-      .min(1, { message: "Password confirmation is required" }),
+      .min(1, { message: "ui-password-confirm-required" }),
   })
   .refine((data) => data.password === data.confirm_password, {
-    message: "The passwords don't match",
+    message: "ui-password-mismatch",
     path: ["confirm_password"],
   })
 
@@ -49,16 +49,11 @@ export const Route = createFileRoute("/signup")({
       })
     }
   },
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle("Sign Up"),
-      },
-    ],
-  }),
+  staticData: { titleId: "ui-signup" },
 })
 
 function SignUp() {
+  const { l10n } = useLocalization()
   const { signUpMutation } = useAuth()
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -84,11 +79,14 @@ function SignUp() {
     <AuthLayout>
       <Form {...form}>
         <form
+          noValidate
           onSubmit={form.handleSubmit(onSubmit)}
           className="flex flex-col gap-6"
         >
           <div className="flex flex-col items-center gap-2 text-center">
-            <h1 className="text-2xl font-bold">Create an account</h1>
+            <h1 className="text-2xl font-bold">
+              <Localized id="ui-create-account" />
+            </h1>
           </div>
 
           <div className="grid gap-4">
@@ -97,11 +95,13 @@ function SignUp() {
               name="full_name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>
+                    <Localized id="ui-full-name" />
+                  </FormLabel>
                   <FormControl>
                     <Input
                       data-testid="full-name-input"
-                      placeholder="User"
+                      placeholder={l10n.getString("ui-user")}
                       type="text"
                       {...field}
                     />
@@ -116,7 +116,9 @@ function SignUp() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>
+                    <Localized id="ui-email" />
+                  </FormLabel>
                   <FormControl>
                     <Input
                       data-testid="email-input"
@@ -135,11 +137,13 @@ function SignUp() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>
+                    <Localized id="ui-password" />
+                  </FormLabel>
                   <FormControl>
                     <PasswordInput
                       data-testid="password-input"
-                      placeholder="Password"
+                      placeholder={l10n.getString("ui-password")}
                       {...field}
                     />
                   </FormControl>
@@ -153,11 +157,13 @@ function SignUp() {
               name="confirm_password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm Password</FormLabel>
+                  <FormLabel>
+                    <Localized id="ui-password-confirm" />
+                  </FormLabel>
                   <FormControl>
                     <PasswordInput
                       data-testid="confirm-password-input"
-                      placeholder="Confirm Password"
+                      placeholder={l10n.getString("ui-password-confirm")}
                       {...field}
                     />
                   </FormControl>
@@ -171,14 +177,14 @@ function SignUp() {
               className="w-full"
               loading={signUpMutation.isPending}
             >
-              Sign Up
+              <Localized id="ui-signup" />
             </LoadingButton>
           </div>
 
           <div className="text-center text-sm">
-            Already have an account?{" "}
+            <Localized id="ui-already-have-account" />{" "}
             <RouterLink to="/login" className="underline underline-offset-4">
-              Log in
+              <Localized id="ui-login-link" />
             </RouterLink>
           </div>
         </form>

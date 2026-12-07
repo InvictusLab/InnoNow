@@ -2,9 +2,12 @@ from pathlib import Path
 
 import sentry_sdk
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.routing import APIRoute
+from starlette.exceptions import HTTPException
 from starlette.middleware.cors import CORSMiddleware
 
+from app.api.i18n import localized_http_error, localized_validation_error
 from app.api.main import api_router
 from app.core.config import settings
 
@@ -32,5 +35,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.add_exception_handler(HTTPException, localized_http_error)
+app.add_exception_handler(RequestValidationError, localized_validation_error)
 app.include_router(api_router, prefix=settings.API_V1_STR)
 app.frontend("/", directory=FRONTEND_DIR)

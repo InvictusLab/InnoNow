@@ -3,6 +3,7 @@ updates:
   # GitHub Actions
   - package-ecosystem: github-actions
     directory: /
+    target-branch: develop
     schedule:
       interval: "monthly"
     cooldown:
@@ -20,6 +21,7 @@ updates:
   # Python uv
   - package-ecosystem: uv
     directory: /
+    target-branch: develop
     schedule:
       interval: "monthly"
     cooldown:
@@ -34,6 +36,7 @@ updates:
   # bun
   - package-ecosystem: bun
     directory: /
+    target-branch: develop
     schedule:
       interval: "monthly"
     cooldown:
@@ -52,6 +55,7 @@ updates:
     directories:
       - /backend
       - /frontend
+    target-branch: develop
     schedule:
       interval: "monthly"
     cooldown:
@@ -65,6 +69,7 @@ updates:
   # Docker Compose
   - package-ecosystem: docker-compose
     directory: /
+    target-branch: develop
     schedule:
       interval: "monthly"
     cooldown:

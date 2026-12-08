@@ -1,4 +1,4 @@
-# FastAPI Project - Development
+# InnoNow - Development
 
 ## Local Development
 
@@ -49,7 +49,7 @@ The Vite development server proxies `/api` requests to `http://localhost:8000` b
 
 ### Running from VS Code
 
-Choose `Full Stack: Run (8000/5173)` or `Full Stack: Debug (8001/5174)` for the desired FastAPI/Vite port pair. Both support **Start Debugging** (F5) and **Run Without Debugging** (Ctrl+F5). If you change a FastAPI port in `.vscode/launch.json`, update `BACKEND_PORT` in the matching Vite configuration.
+Choose `InnoNow: Run (8000/5173)` or `InnoNow: Debug (8001/5174)` for the desired FastAPI/Vite port pair. Both support **Start Debugging** (F5) and **Run Without Debugging** (Ctrl+F5). If you change a FastAPI port in `.vscode/launch.json`, update `BACKEND_PORT` in the matching Vite configuration.
 
 Launching FastAPI on its own or in either full-stack configuration silently starts PostgreSQL and Mailpit, then runs backend initialization. Launching Vite on its own skips this preparation. Open the **Debug Console** to read service logs and use its session selector to switch between services.
 
@@ -114,7 +114,7 @@ docker compose watch
 
 The tracked `.env` file contains local development defaults, passwords, and other configuration. Its hostnames use `localhost` for processes running on your machine. Docker Compose overrides hostnames such as the database and SMTP server with their Compose service names.
 
-Do not store deployment secrets in `.env`. Configure them as described in the [FastAPI Cloud deployment guide](./deployment.md) or the [Docker Compose deployment guide](./deployment-docker-compose.md).
+Do not store deployment secrets in `.env`. Configure them as described in the [Docker Compose deployment guide](./deployment-docker-compose.md).
 
 ## Pre-commit Hooks and Code Linting
 

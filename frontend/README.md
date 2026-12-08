@@ -1,4 +1,4 @@
-# FastAPI Project - Frontend
+# InnoNow - Frontend
 
 The frontend is built with [Vite](https://vitejs.dev/), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [TanStack Query](https://tanstack.com/query), [TanStack Router](https://tanstack.com/router), [Tailwind CSS](https://tailwindcss.com/), and [shadcn/ui](https://ui.shadcn.com/).
 
@@ -35,10 +35,6 @@ If you are developing an API-only app and want to remove the frontend, you can d
 
 - In the `compose.override.yml` file, remove the `playwright` service.
 
-- In the `.github/workflows/deploy.yml` file, remove the **Set up Bun**, **Install frontend dependencies**, and **Build frontend** steps.
-
-- In the `.fastapicloudignore` file, remove the `!backend/app/frontend/` entry.
-
 Done, you now have an API-only app. 🤓
 
 ## Generate Client
@@ -74,7 +70,7 @@ Regenerate the client whenever backend changes affect the OpenAPI schema.
 By default, the built frontend uses the same origin as the FastAPI app. If you want to use a remote API while running the Vite development server, you can set the environment variable `VITE_API_URL` to the URL of the remote API. For example, you can set it in the `frontend/.env` file:
 
 ```env
-VITE_API_URL=https://my-domain.example.com
+VITE_API_URL=https://api.innonow.com
 ```
 
 Then, when you run the frontend, it will use that URL as the base URL for the API.

@@ -54,12 +54,12 @@
   ],
   "compounds": [
     {
-      "name": "Full Stack: Run (8000/5173)",
+      "name": "InnoNow: Run (8000/5173)",
       "configurations": ["FastAPI (run, 8000)", "Vite (run, 5173)"],
       "stopAll": true
     },
     {
-      "name": "Full Stack: Debug (8001/5174)",
+      "name": "InnoNow: Debug (8001/5174)",
       "configurations": ["FastAPI (debug, 8001)", "Vite (debug, 5174)"],
       "stopAll": true
     }

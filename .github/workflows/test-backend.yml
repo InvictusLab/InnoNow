@@ -3,8 +3,14 @@ name: Test Backend
 on:
   push:
     branches:
-      - master
+      - main
+      - develop
   pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -31,15 +37,9 @@ jobs:
         run: uv run bash scripts/prestart.sh
         working-directory: backend
       - name: Run tests
-        run: uv run bash scripts/tests-start.sh "Coverage for ${{ github.sha }}"
+        run: uv run bash scripts/tests-start.sh
         working-directory: backend
       - run: docker compose down -v --remove-orphans
-      - name: Store coverage files
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: coverage-html
-          path: backend/htmlcov
-          include-hidden-files: true
       - name: Coverage report
         run: uv run coverage report --fail-under=90
         working-directory: backend

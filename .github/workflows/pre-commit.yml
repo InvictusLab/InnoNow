@@ -11,8 +11,7 @@ jobs:
   pre-commit:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      id-token: write
+      contents: write
     timeout-minutes: 5
     steps:
       - name: Dump GitHub context
@@ -61,37 +60,25 @@ jobs:
         id: precommit
         run: uv run prek run --from-ref origin/${GITHUB_BASE_REF} --to-ref HEAD --show-diff-on-failure
         continue-on-error: true
-      - name: Check for changes
-        id: changes
-        run: |
-          if [[ -n "$(git status --porcelain)" ]]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Get PR Push token
-        id: pr-push
-        if: env.CAN_PUSH == 'true' && steps.changes.outputs.changed == 'true'
-        uses: tiangolo/pr-push@0.0.4
       - name: Commit and push changes
-        if: env.CAN_PUSH == 'true' && steps.changes.outputs.changed == 'true'
+        if: env.CAN_PUSH == 'true'
         env:
-          GH_TOKEN: ${{ steps.pr-push.outputs.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "pr-push[bot]"
-          git config user.email "pr-push[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           gh auth setup-git
           git add -A
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "🎨 Auto format and update with pre-commit"
+            git commit -m "style(innonow): apply pre-commit auto-fixes"
             git push
           fi
       - uses: pre-commit-ci/lite-action@v1.2.0
         if: env.CAN_PUSH == 'false'
         with:
-          msg: 🎨 Auto format and update with pre-commit
+          msg: "style(innonow): apply pre-commit auto-fixes"
       - name: Error out on pre-commit errors
         if: steps.precommit.outcome == 'failure'
         run: exit 1

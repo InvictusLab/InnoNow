@@ -1,4 +1,4 @@
-# FastAPI Project - Backend
+# InnoNow - Backend
 
 ## Requirements
 
@@ -15,10 +15,15 @@ From the project root, start PostgreSQL and Mailpit:
 $ docker compose up -d db mailpit
 ```
 
-Then, from `./backend/`, install the dependencies, prepare the database, and start the development server:
+Then, from the project root, install the dependencies (syncing inside `backend/` would remove the root dev tools the Git hooks need):
 
 ```console
 $ uv sync
+```
+
+From `./backend/`, prepare the database and start the development server:
+
+```console
 $ uv run bash scripts/prestart.sh
 $ uv run fastapi dev
 ```

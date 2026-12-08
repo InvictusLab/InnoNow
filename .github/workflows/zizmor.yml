@@ -3,9 +3,14 @@ name: Zizmor
 on:
   push:
     branches:
-      - master
+      - main
+      - develop
   pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
 
 permissions: {}
 
@@ -17,7 +22,6 @@ jobs:
     permissions:
       actions: read
       contents: read
-      security-events: write # Required for upload-sarif (used by zizmor-action) to upload SARIF files.
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -26,5 +30,5 @@ jobs:
       - name: Run zizmor
         uses: zizmorcore/zizmor-action@v0.8.1
         with:
-          advanced-security: ${{ github.repository_owner == 'fastapi' }}
-          annotations: ${{ github.repository_owner != 'fastapi' }}
+          advanced-security: false
+          annotations: true

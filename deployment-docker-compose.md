@@ -1,17 +1,17 @@
-# FastAPI Project - Docker Compose Deployment
+# InnoNow - Docker Compose Deployment
 
 You can deploy the project to your own remote server with Docker Compose. The deployment configuration includes Traefik to handle HTTPS and route incoming traffic to the application.
 
 ## Preparation
 
 * Have a remote server ready and available.
-* Configure DNS records pointing to the server for the application domain and any supporting service subdomains you want to expose, such as `fastapi-project.example.com` and `adminer.fastapi-project.example.com`.
+* Configure DNS records pointing to the server for the application domain and any supporting service subdomains you want to expose, such as `innonow.com` and `adminer.innonow.com`.
 * Install and configure [Docker](https://docs.docker.com/engine/install/) on the remote server (Docker Engine, not Docker Desktop).
 
 ## Copy the Code
 
 ```bash
-rsync -av --exclude=".git/" --filter=":- .gitignore" ./ root@your-server.example.com:/root/code/app/
+rsync -av --exclude=".git/" --filter=":- .gitignore" ./ root@your-server.innonow.com:/root/code/app/
 ```
 
 The `--filter=":- .gitignore"` option tells `rsync` to use the same ignore rules as Git, excluding files such as the Python virtual environment.
@@ -23,9 +23,9 @@ The `--filter=":- .gitignore"` option tells `rsync` to use the same ignore rules
 Set the application domain, project name, and first superuser email:
 
 ```bash
-export DOMAIN=fastapi-project.example.com
-export PROJECT_NAME="Full Stack FastAPI Project"
-export FIRST_SUPERUSER=admin@example.com
+export DOMAIN=innonow.com
+export PROJECT_NAME="InnoNow"
+export FIRST_SUPERUSER=admin@innonow.com
 ```
 
 You can also configure these environment variables as needed:
@@ -120,10 +120,10 @@ When the runner is online, open the repository's **Actions** tab, select **Deplo
 
 ## URLs
 
-Replace `fastapi-project.example.com` with your domain.
+Replace `innonow.com` with your domain.
 
-Application (frontend and API): `https://fastapi-project.example.com`
+Application (frontend and API): `https://innonow.com`
 
-Interactive API docs: `https://fastapi-project.example.com/docs`
+Interactive API docs: `https://innonow.com/docs`
 
-Adminer: `https://adminer.fastapi-project.example.com`
+Adminer: `https://adminer.innonow.com`

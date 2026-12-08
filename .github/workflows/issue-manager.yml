@@ -18,7 +18,7 @@ permissions: {}
 
 jobs:
   issue-manager:
-    if: github.repository_owner == 'fastapi'
+    if: github.repository_owner == 'InvictusLab'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

@@ -9,12 +9,12 @@ permissions: {}
 
 jobs:
   bump-pre-commit-hooks:
-    if: github.repository_owner == 'fastapi'
+    if: github.repository_owner == 'InvictusLab'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: read
-      id-token: write
+      contents: write
+      pull-requests: write
     steps:
       - name: Dump GitHub context
         env:
@@ -36,12 +36,9 @@ jobs:
             uv.lock
       - name: Bump pre-commit hooks
         run: uv run prek update --freeze --cooldown-days 7
-      - name: Get PR Submit token
-        id: pr-submit
-        uses: tiangolo/pr-submit@0.0.1
       - name: Create pull request
         env:
-          GH_TOKEN: ${{ steps.pr-submit.outputs.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
@@ -49,19 +46,19 @@ jobs:
             echo "No pre-commit hook updates available"
             exit 0
           fi
-          git config user.name "pr-submit[bot]"
-          git config user.email "pr-submit[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           branch="bump-pre-commit-hooks"
           git switch -C "$branch"
           git add .pre-commit-config.yaml
-          git commit -m "⬆ Bump pre-commit hooks"
+          git commit -m "chore(deps): bump pre-commit hooks"
           gh auth setup-git
           git push --force origin "$branch"
           if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
             gh pr create \
               --base "$BASE_BRANCH" \
               --head "$branch" \
-              --title "⬆ Bump pre-commit hooks" \
+              --title "chore(deps): bump pre-commit hooks" \
               --body "Bump pre-commit hook versions via \`prek update --freeze --cooldown-days 7\`." \
               --label internal \
               --label dependencies \

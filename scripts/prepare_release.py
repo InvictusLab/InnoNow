@@ -1,7 +1,7 @@
 """Prepare a release by updating and extracting release notes."""
 
 import re
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -123,9 +123,13 @@ def prepare(
             "--date",
             help="Release date in YYYY-MM-DD format. Defaults to today.",
         ),
-    ] = date.today().isoformat(),
+    ] = "",
 ) -> None:
-    parsed_release_date = date.fromisoformat(release_date or date.today().isoformat())
+    parsed_release_date = (
+        date.fromisoformat(release_date)
+        if release_date
+        else datetime.now(tz=UTC).date()
+    )
     version = prepare_release(bump, parsed_release_date, release_notes_file)
     typer.echo(f"Prepared release {version} ({parsed_release_date.isoformat()})")
 

@@ -62,9 +62,11 @@ The backend Docker image builds the frontend, so the server does not need Bun or
 
 ## Deploy with GitHub Actions
 
-The included `.github/workflows/deploy-docker-compose.yml` workflow runs the deployment commands on the server when manually triggered from GitHub Actions.
+The included `.github/workflows/deploy-docker-compose.yml` workflow runs the deployment commands on the server when manually triggered from the repository's default branch. The job uses the `production` environment.
 
 Use a self-hosted runner only for a repository whose contributors and workflow code you trust. GitHub recommends using self-hosted runners with private repositories because workflows execute directly on the runner machine.
+
+In **Settings** > **Environments**, configure `production` to allow deployments from the default branch. If your GitHub plan supports required reviewers, you can use them to approve deployments before they reach the runner.
 
 ### Configure Repository Variables and Secrets
 
@@ -116,7 +118,7 @@ See GitHub's guides for [adding a self-hosted runner](https://docs.github.com/en
 
 ### Run the Deployment
 
-When the runner is online, open the repository's **Actions** tab, select **Deploy with Docker Compose**, and select **Run workflow**.
+When the runner is online, open the repository's **Actions** tab, select **Deploy with Docker Compose**, then select the default branch and **Run workflow**. After applying database migrations, the job waits up to 120 seconds for services to start and for the backend and database health checks to pass. If the wait times out, inspect the Compose logs and service status on the server.
 
 ## URLs
 

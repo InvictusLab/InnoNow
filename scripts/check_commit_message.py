@@ -21,7 +21,6 @@ TYPES = [
 SCOPES = [
     "auth",
     "users",
-    "items",
     "ui",
     "email",
     "i18n",

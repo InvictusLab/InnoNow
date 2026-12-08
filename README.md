@@ -35,10 +35,6 @@
 
 ![Admin dashboard screenshot](img/dashboard.png)
 
-### Dashboard - Items
-
-![Items dashboard screenshot](img/dashboard-items.png)
-
 ### Dashboard - Dark Mode
 
 ![Dark mode dashboard screenshot](img/dashboard-dark.png)

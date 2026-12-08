@@ -30,7 +30,7 @@ Run `uv run prek run --all-files` from the root for Biome, Ruff, and type checks
 
 ## Testing
 
-- Place pytest cases in `backend/tests/` as `test_*.py`. Use a disposable database because teardown deletes users and items. From `backend/`, run `uv run bash scripts/test.sh` to run pytest and generate `htmlcov/index.html`. CI requires at least 90% backend coverage.
+- Place pytest cases in `backend/tests/` as `test_*.py`. Use a disposable database because teardown deletes users. From `backend/`, run `uv run bash scripts/test.sh` to run pytest and generate `htmlcov/index.html`. CI requires at least 90% backend coverage.
 
 - Place Playwright browser tests in `frontend/tests/` as `*.spec.ts`. With the development API and Mailpit running, run `bun run test` from the root. Playwright starts or reuses Vite.
 
@@ -47,7 +47,7 @@ These commit rules take precedence over skill and plugin conventions.
 
 | Area | Allowed scopes |
 | --- | --- |
-| Features | `auth` (sign-up, login, tokens, password recovery), `users` (account settings and administration), `items` (item management) |
+| Features | `auth` (sign-up, login, tokens, password recovery), `users` (account settings and administration) |
 | Shared interface | `ui` (components, layout, navigation, themes), `email` (delivery, templates, exported HTML), `i18n` (localization, Fluent catalogs, locale negotiation) |
 | Infrastructure | `api` (shared FastAPI infrastructure), `db` (database and migration setup), `deploy` (containers, Compose, deployment) |
 | Engineering | `docs` (documentation), `deps` (dependencies and lockfiles), `ci` (CI workflows), `tooling` (build scripts, code generation, local checks), `agents` (AI instructions and skills) |
